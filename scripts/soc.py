@@ -1,5 +1,6 @@
 """Build a searchable SQLite case and portable timeline from one verified lab run."""
 import argparse
+import json
 import os
 from datetime import datetime
 from html import escape
@@ -58,7 +59,7 @@ def build(src, database, page, evidence_base=None):
             if line.strip(): rows.append((file,i,line))
     with sqlite3.connect(database) as db:
         db.execute('CREATE VIRTUAL TABLE IF NOT EXISTS records USING fts5(source, line UNINDEXED, raw)')
-        db.execute('DELETE FROM records')
+        db.execute("DELETE FROM records WHERE source != 'windows-signins.json'")
         db.executemany('INSERT INTO records VALUES(?,?,?)',rows)
     cards=[]
     for time,source,title,summary,refs in events:
@@ -75,6 +76,29 @@ def build(src, database, page, evidence_base=None):
     page.write_text(html)
     print(f'{len(rows)} searchable records; {len(cards)} clickable findings.')
 
+def import_windows(path, database):
+    """Import only the allowlisted fields from the dedicated guest exercise."""
+    rows = json.loads(path.read_text(encoding='utf-8-sig'))
+    if not isinstance(rows, list) or [r['EventId'] for r in rows] != [4625, 4625, 4624]:
+        raise ValueError('Expected two failed logons followed by one success')
+    ids = [int(r['RecordId']) for r in rows]
+    if ids != sorted(set(ids)):
+        raise ValueError('Event record IDs must increase')
+    records = []
+    for row in rows:
+        if row['Account'] != 'OfficeLabEmployee' or str(row['LogonType']) != '3':
+            raise ValueError('Unexpected principal or logon type')
+        stamp = datetime.fromisoformat(row['Utc'].replace('Z', '+00:00'))
+        if stamp.utcoffset() is None or stamp.utcoffset().total_seconds() != 0:
+            raise ValueError('Expected a UTC timestamp')
+        selected = {key: row.get(key) for key in ('Utc','EventId','RecordId','Account','LogonType','Status','SubStatus')}
+        records.append(('windows-signins.json', row['RecordId'], json.dumps(selected)))
+    with sqlite3.connect(database) as db:
+        db.execute('CREATE VIRTUAL TABLE IF NOT EXISTS records USING fts5(source, line UNINDEXED, raw)')
+        db.execute("DELETE FROM records WHERE source = 'windows-signins.json'")
+        db.executemany('INSERT INTO records VALUES(?,?,?)', records)
+    print('Indexed three endpoint events; use search with OfficeLabEmployee or 4625.')
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='action',required=True)
@@ -82,9 +106,12 @@ def main():
     ing.add_argument('--evidence-base', help='Published evidence directory on GitHub. Omit for local source links.')
     for arg in ['source','database','page']: ing.add_argument(arg,type=Path)
     search=sub.add_parser('search')
+    win=sub.add_parser('import-windows')
+    win.add_argument('export',type=Path); win.add_argument('database',type=Path)
     search.add_argument('database',type=Path); search.add_argument('query')
     args=parser.parse_args()
     if args.action=='index': build(args.source,args.database,args.page,args.evidence_base)
+    elif args.action=='import-windows': import_windows(args.export,args.database)
     else:
         if not args.database.is_file(): parser.error('Database not found')
         with sqlite3.connect(args.database) as db:
