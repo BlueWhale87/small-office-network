@@ -4,6 +4,8 @@ An employee and a guest both resolved `intranet.office.test` to `10.10.20.10`. O
 
 [Topology](docs/topology.md) · [Expected and observed results](docs/results.md) · [Windows VM setup](docs/windows.md)
 
+[Investigations and branch routing](docs/investigations.md) · [Explore the incident timeline](https://syedfahmi.com/lab/office-incident/)
+
 ## Reproduce the lab
 
 Use a disposable Ubuntu Server 24.04 x86-64 VM with sudo, Internet access for provisioning and about 4 GiB of RAM. The simulated office itself stays isolated. From inside the VM:

@@ -1,0 +1,8 @@
+15:53:26.411813 IP 10.10.40.10.47101 > 10.10.20.10.80: Flags [S], seq 1727238378, win 64240, options [mss 1460,sackOK,TS val 885214514 ecr 0,nop,wscale 7], length 0
+15:53:26.411916 IP 10.10.20.10.80 > 10.10.40.10.47101: Flags [S.], seq 3387080216, ack 1727238379, win 65160, options [mss 1460,sackOK,TS val 1152000939 ecr 885214514,nop,wscale 7], length 0
+15:53:27.432577 IP 10.10.40.10.47101 > 10.10.20.10.80: Flags [S], seq 1727238378, win 64240, options [mss 1460,sackOK,TS val 885215535 ecr 0,nop,wscale 7], length 0
+15:53:27.432716 IP 10.10.20.10.80 > 10.10.40.10.47101: Flags [S.], seq 3403030101, ack 1727238379, win 65160, options [mss 1460,sackOK,TS val 1152001960 ecr 885215535,nop,wscale 7], length 0
+15:53:28.456481 IP 10.10.40.10.47101 > 10.10.20.10.80: Flags [S], seq 1727238378, win 64240, options [mss 1460,sackOK,TS val 885216558 ecr 0,nop,wscale 7], length 0
+15:53:28.456999 IP 10.10.20.10.80 > 10.10.40.10.47101: Flags [S.], seq 3419032032, ack 1727238379, win 65160, options [mss 1460,sackOK,TS val 1152002984 ecr 885216558,nop,wscale 7], length 0
+15:53:29.480557 IP 10.10.40.10.47101 > 10.10.20.10.80: Flags [S], seq 1727238378, win 64240, options [mss 1460,sackOK,TS val 885217582 ecr 0,nop,wscale 7], length 0
+15:53:29.480943 IP 10.10.20.10.80 > 10.10.40.10.47101: Flags [S.], seq 3435031948, ack 1727238379, win 65160, options [mss 1460,sackOK,TS val 1152004008 ecr 885217582,nop,wscale 7], length 0

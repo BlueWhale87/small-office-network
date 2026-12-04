@@ -1,0 +1,4 @@
+BIRD 2.14 ready.
+office:
+Router ID   	Pri	     State     	DTime	Interface  Router IP
+10.10.40.1  	  1	Full/PtP  	 4.777	transit    10.10.254.1

@@ -1,0 +1,141 @@
+15:52:43.910638 IP 10.10.10.10.47001 > 10.10.20.10.80: Flags [S], seq 3731959291, win 64240, options [mss 1460,sackOK,TS val 1919712399 ecr 0,nop,wscale 7], length 0
+E..<c.@.?...
+
+
+
+
+
+.
+...P.q-.........g..........
+rl|.........
+15:52:43.911177 IP 10.10.20.10.80 > 10.10.10.10.47001: Flags [S.], seq 4097499627, ack 3731959292, win 65160, options [mss 1460,sackOK,TS val 291485740 ecr 1919712399,nop,wscale 7], length 0
+E..<..@.@...
+
+.
+
+
+
+
+.P...:...q-......9.........
+._.,rl|.....
+15:52:43.912360 IP 10.10.10.10.47001 > 10.10.20.10.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 1919712403 ecr 291485740], length 0
+E..4c.@.?...
+
+
+
+
+
+.
+...P.q-..:.............
+rl|.._.,
+15:52:52.022055 IP 10.10.10.10.47002 > 10.10.20.10.80: Flags [S], seq 2207778482, win 64240, options [mss 1460,sackOK,TS val 1919720512 ecr 0,nop,wscale 7], length 0
+E..<..@.?...
+
+
+
+
+
+.
+...P.......................
+rl.@........
+15:52:52.022476 IP 10.10.20.10.80 > 10.10.10.10.47002: Flags [S.], seq 754004835, ack 2207778483, win 65160, options [mss 1460,sackOK,TS val 291493851 ecr 1919720512,nop,wscale 7], length 0
+E..<..@.@...
+
+.
+
+
+
+
+.P..,.3c........|..........
+._..rl.@....
+15:52:52.023454 IP 10.10.10.10.47002 > 10.10.20.10.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 1919720515 ecr 291493851], length 0
+E..4..@.?...
+
+
+
+
+
+.
+...P....,.3d.....).....
+rl.C._..
+15:52:52.024847 IP 10.10.10.10.47002 > 10.10.20.10.80: Flags [P.], seq 1:104, ack 1, win 502, options [nop,nop,TS val 1919720515 ecr 291493851], length 103: HTTP: GET /help/lab-admin-guide HTTP/1.1
+E.....@.?...
+
+
+
+
+
+.
+...P....,.3d.....W.....
+rl.C._..GET /help/lab-admin-guide HTTP/1.1
+Host: intranet.office.test
+User-Agent: curl/8.5.0
+Accept: */*
+
+
+15:52:52.024955 IP 10.10.20.10.80 > 10.10.10.10.47002: Flags [.], ack 104, win 509, options [nop,nop,TS val 291493853 ecr 1919720515], length 0
+E..4'.@.@...
+
+.
+
+
+
+
+.P..,.3d...............
+._..rl.C
+15:52:52.030634 IP 10.10.20.10.80 > 10.10.10.10.47002: Flags [P.], seq 1:113, ack 104, win 509, options [nop,nop,TS val 291493859 ecr 1919720515], length 112: HTTP: HTTP/1.0 200 OK
+E...'.@.@...
+
+.
+
+
+
+
+.P..,.3d........V......
+._..rl.CHTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Fri, 04 Dec 2026 15:52:52 GMT
+Content-Length: 18
+
+
+15:52:52.031160 IP 10.10.20.10.80 > 10.10.10.10.47002: Flags [FP.], seq 113:131, ack 104, win 509, options [nop,nop,TS val 291493860 ecr 1919720515], length 18: HTTP
+E..F'.@.@...
+
+.
+
+
+
+
+.P..,.3.........b......
+._..rl.COffice help guide
+
+15:52:52.032931 IP 10.10.10.10.47002 > 10.10.20.10.80: Flags [.], ack 113, win 502, options [nop,nop,TS val 1919720524 ecr 291493859], length 0
+E..4..@.?...
+
+
+
+
+
+.
+...P....,.3......A.....
+rl.L._..
+15:52:52.035841 IP 10.10.10.10.47002 > 10.10.20.10.80: Flags [F.], seq 104, ack 132, win 502, options [nop,nop,TS val 1919720527 ecr 291493860], length 0
+E..4..@.?...
+
+
+
+
+
+.
+...P....,.3......).....
+rl.O._..
+15:52:52.035955 IP 10.10.20.10.80 > 10.10.10.10.47002: Flags [.], ack 105, win 509, options [nop,nop,TS val 291493864 ecr 1919720527], length 0
+E..4'.@.@...
+
+.
+
+
+
+
+.P..,.3................
+._..rl.O

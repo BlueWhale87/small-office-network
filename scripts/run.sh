@@ -1,14 +1,14 @@
 #!/bin/bash
 set -Eeuo pipefail
-# Usage: sudo bash scripts/run.sh /absolute/path/to/new-evidence [routing|all]
+# Usage: sudo bash scripts/run.sh /absolute/path/to/new-evidence [routing|all|explore]
 [[ $EUID == 0 ]] || { echo "Run with sudo"; exit 1; }
-if [[ ${LAB_PRIVATE_MOUNT:-} != yes ]]; then
+if [[ ${LAB_PRIVATE_MOUNT:-} != yes && ${2:-all} != explore ]]; then
   exec unshare --mount --propagation private env LAB_PRIVATE_MOUNT=yes bash "$0" "$@"
 fi
 here=$(cd "$(dirname "$0")" && pwd)
 out=${1:?Supply a new directory for evidence}
 mode=${2:-all}
-[[ $out = /* && ! -e $out && ( $mode == routing || $mode == all ) ]]
+[[ $out = /* && ! -e $out && ( $mode == routing || $mode == all || $mode == explore ) ]]
 mkdir -p "$out"
 cd "$out"
 emp=office-employee; rt=office-router; web=office-server; guest=office-guest; sensor=office-sensor
@@ -72,7 +72,7 @@ sleep 1.5
 stop_capture "$cap_a"; stop_capture "$cap_b"
 grep -E '^HTTP/[0-9.]+ 200 OK' routing-headers.txt
 python3 "$here/match_request.py" employee-side.pcap server-side.pcap | tee routing-match.txt
-[[ $mode == all ]] || exit 0
+[[ $mode != routing ]] || exit 0
 
 nsadd "$guest"; pair "$guest" eth0 "$rt" guest0
 ip -n "$guest" link set eth0 address 02:00:00:30:00:10
@@ -117,6 +117,9 @@ table inet office {
 }
 RULES
 url=http://intranet.office.test
+if [[ $mode == all ]]; then
+  capture "$rt" emp0 soc-dns 'udp port 53'; dns_cap=$cap
+fi
 fetch(){ in_ns "$emp" curl --noproxy '*' -fsS --max-time 8 -o /dev/null -w '%{http_code}\n' "$@"; }
 fetch "$url/" >employee-allow.txt
 grep -qx 200 employee-allow.txt
@@ -124,6 +127,18 @@ if in_ns "$guest" curl --noproxy '*' -sS --max-time 5 -o /dev/null -w 'HTTP %{ht
 in_ns "$rt" nft list chain inet office forward >firewall.txt
 grep -Eq 'counter packets [1-9][0-9]* bytes .*reject' firewall.txt
 echo 'DHCP, DNS, employee allow and guest deny verified.'
+
+if [[ $mode == explore ]]; then
+  # Leave the named namespaces visible to other shells in the Ubuntu guest.
+  ip -n "$emp" route get 10.10.20.10 | tee employee-route.txt
+  ip -n "$rt" route get 10.10.20.10 from 10.10.10.10 iif emp0 | tee router-route.txt
+  ip -n "$rt" route get 10.10.10.10 from 10.10.20.10 iif srv0 | tee return-route.txt
+  ip -n "$rt" neigh show | tee router-neighbors.txt
+  echo 'Live routing lab ready.'
+  trap 'exit 0' TERM INT
+  wait "$server"
+  exit 0
+fi
 
 root=/opt/office-lab-snort
 mount --bind /dev "$root/dev"
@@ -162,9 +177,12 @@ start_snort "$sensor" ips -Q --lua "ips.mode='inline'" --daq afpacket -i to-rout
 capture "$web" eth0 ips-server 'tcp port 80'
 # Distinct source ports associate the blocked request and control with the traces.
 if fetch --local-port 47001 "$url/lab-admin" >ips-client.txt 2>&1; then echo 'Unexpected allow'; exit 1; else echo "curl exit=$?" >>ips-client.txt; fi
+date -u '+%Y-%m-%dT%H:%M:%S.%6NZ' >ips-client-finished.txt
 fetch --local-port 47002 "$url/help/lab-admin-guide" >ips-guide.txt
 grep -qx 200 ips-guide.txt
 sleep 1.5; stop_capture "$cap"; stop_snort
+stop_capture "$dns_cap"
+TZ=UTC tcpdump -nn -tttt -r soc-dns.pcap >soc-dns.txt 2>/dev/null
 grep -E '\[1:1000002:1\].*10.10.10.10:47001' ips.log >ips-event.txt
 tcpdump -nn -A -r ips-server.pcap >ips-server-trace.txt 2>/dev/null
 grep -q '47001' ips-server-trace.txt
