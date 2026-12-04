@@ -48,3 +48,14 @@ sudo bash scripts/isolated-run.sh bash scripts/branch.sh "$HOME/office-branch-01
 ## Windows sign-in exercise
 
 [Guest-only collection script](../windows/Record-EmployeeSignins.ps1). Run inside the dedicated Windows guest as an administrator. It creates a temporary standard account, requests two deliberately unsuccessful and one successful local-account logon of type 3, then reads Security events 4625 and 4624. It deletes the account and exports only the matching timestamps, account name, logon type, status fields and record IDs. Guest logon auditing stays enabled. These are controlled network-type sign-ins, not an interactive desktop sign-in or an incident involving a real employee. Only an export from an actual Windows run verifies this exercise.
+
+For a new VirtualBox guest, run `windows/New-EmployeeVM.ps1 -InstallerIso <Windows-11-ISO> -VmFolder <VM-directory>` on the host. It creates an 80 GiB grow-on-demand guest disk, 6 GiB RAM, two vCPUs, EFI and a virtual TPM. Use the guest console to complete Windows setup. Its initial NAT adapter is for setup. Power the guest off before attaching the small lab tools disk, then disconnect the virtual network cable for the local sign-in exercise. Keep the host Security log outside this workflow.
+
+Copy the guest export to the Ubuntu VM. From the case directory run:
+
+```bash
+python3 scripts/soc.py import-windows windows-signins.json office.sqlite3
+python3 scripts/soc.py search office.sqlite3 OfficeLabEmployee
+```
+
+The importer keeps the latest dedicated endpoint batch alongside the network evidence. The record ID identifies an individual entry in the guest's Security log. Event IDs 4624 and 4625 identify success and failure, respectively. The endpoint exercise is independent of the earlier HTTP incident.
