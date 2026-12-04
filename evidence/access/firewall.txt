@@ -1,0 +1,8 @@
+table inet office {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related accept
+		iifname "emp0" oifname "srv0" ip daddr 10.10.20.10 tcp dport 80 accept
+		iifname "guest0" oifname "srv0" ip daddr 10.10.20.10 tcp dport 80 counter packets 1 bytes 60 reject with tcp reset
+	}
+}

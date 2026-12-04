@@ -1,0 +1,75 @@
+dnsmasq[9700]: started, version 2.91 cachesize 150
+dnsmasq[9700]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+dnsmasq[9700]: warning: no upstream servers configured
+dnsmasq-dhcp[9700]: DHCP, IP range 10.10.30.10 -- 10.10.30.19, lease time 1h
+dnsmasq-dhcp[9700]: DHCP, IP range 10.10.10.10 -- 10.10.10.19, lease time 1h
+dnsmasq[9700]: cleared cache
+dnsmasq-dhcp[9700]: 333507668 available DHCP range: 10.10.10.10 -- 10.10.10.19
+dnsmasq-dhcp[9700]: 333507668 vendor class: udhcp 1.36.1
+dnsmasq-dhcp[9700]: 333507668 DHCPDISCOVER(emp0) 02:00:00:10:00:10 
+dnsmasq-dhcp[9700]: 333507668 tags: known, emp0
+dnsmasq-dhcp[9700]: 333507668 DHCPOFFER(emp0) 10.10.10.10 02:00:00:10:00:10 
+dnsmasq-dhcp[9700]: 333507668 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+dnsmasq-dhcp[9700]: 333507668 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+dnsmasq-dhcp[9700]: 333507668 next server: 10.10.10.1
+dnsmasq-dhcp[9700]: 333507668 sent size:  1 option: 53 message-type  2
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option: 54 server-identifier  10.10.10.1
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option: 51 lease-time  1h
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option: 58 T1  30m
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option: 59 T2  52m30s
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option: 28 broadcast  10.10.10.255
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option:  3 router  10.10.10.1
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option:  6 dns-server  10.10.10.1
+dnsmasq-dhcp[9700]: 333507668 available DHCP range: 10.10.10.10 -- 10.10.10.19
+dnsmasq-dhcp[9700]: 333507668 vendor class: udhcp 1.36.1
+dnsmasq-dhcp[9700]: 333507668 DHCPREQUEST(emp0) 10.10.10.10 02:00:00:10:00:10 
+dnsmasq-dhcp[9700]: 333507668 tags: known, emp0
+dnsmasq-dhcp[9700]: 333507668 DHCPACK(emp0) 10.10.10.10 02:00:00:10:00:10 
+dnsmasq-dhcp[9700]: 333507668 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+dnsmasq-dhcp[9700]: 333507668 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+dnsmasq-dhcp[9700]: 333507668 next server: 10.10.10.1
+dnsmasq-dhcp[9700]: 333507668 sent size:  1 option: 53 message-type  5
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option: 54 server-identifier  10.10.10.1
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option: 51 lease-time  1h
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option: 58 T1  30m
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option: 59 T2  52m30s
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option: 28 broadcast  10.10.10.255
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option:  3 router  10.10.10.1
+dnsmasq-dhcp[9700]: 333507668 sent size:  4 option:  6 dns-server  10.10.10.1
+dnsmasq-dhcp[9700]: 374558046 available DHCP range: 10.10.30.10 -- 10.10.30.19
+dnsmasq-dhcp[9700]: 374558046 vendor class: udhcp 1.36.1
+dnsmasq-dhcp[9700]: 374558046 DHCPDISCOVER(guest0) 02:00:00:30:00:10 
+dnsmasq-dhcp[9700]: 374558046 tags: known, guest0
+dnsmasq-dhcp[9700]: 374558046 DHCPOFFER(guest0) 10.10.30.10 02:00:00:30:00:10 
+dnsmasq-dhcp[9700]: 374558046 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+dnsmasq-dhcp[9700]: 374558046 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+dnsmasq-dhcp[9700]: 374558046 next server: 10.10.30.1
+dnsmasq-dhcp[9700]: 374558046 sent size:  1 option: 53 message-type  2
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option: 54 server-identifier  10.10.30.1
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option: 51 lease-time  1h
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option: 58 T1  30m
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option: 59 T2  52m30s
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option: 28 broadcast  10.10.30.255
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option:  3 router  10.10.30.1
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option:  6 dns-server  10.10.30.1
+dnsmasq-dhcp[9700]: 374558046 available DHCP range: 10.10.30.10 -- 10.10.30.19
+dnsmasq-dhcp[9700]: 374558046 vendor class: udhcp 1.36.1
+dnsmasq-dhcp[9700]: 374558046 DHCPREQUEST(guest0) 10.10.30.10 02:00:00:30:00:10 
+dnsmasq-dhcp[9700]: 374558046 tags: known, guest0
+dnsmasq-dhcp[9700]: 374558046 DHCPACK(guest0) 10.10.30.10 02:00:00:30:00:10 
+dnsmasq-dhcp[9700]: 374558046 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+dnsmasq-dhcp[9700]: 374558046 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+dnsmasq-dhcp[9700]: 374558046 next server: 10.10.30.1
+dnsmasq-dhcp[9700]: 374558046 sent size:  1 option: 53 message-type  5
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option: 54 server-identifier  10.10.30.1
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option: 51 lease-time  1h
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option: 58 T1  30m
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option: 59 T2  52m30s
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option: 28 broadcast  10.10.30.255
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option:  3 router  10.10.30.1
+dnsmasq-dhcp[9700]: 374558046 sent size:  4 option:  6 dns-server  10.10.30.1
+dnsmasq[9700]: exiting on receipt of SIGTERM

@@ -1,0 +1,1 @@
+alert http 10.10.10.0/24 any -> 10.10.20.10 80 (msg:"Office lab exact admin path"; flow:to_server,established; http_uri:path; content:"/lab-admin"; bufferlen:10; sid:1000001; rev:1;)

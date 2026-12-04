@@ -1,0 +1,5 @@
+udhcpc: started, v1.36.1
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 10.10.10.10, server 10.10.10.1
+udhcpc: lease of 10.10.10.10 obtained from 10.10.10.1, lease time 3600
+DHCP address=10.10.10.10 mask=255.255.255.0 router=10.10.10.1 dns=10.10.10.1

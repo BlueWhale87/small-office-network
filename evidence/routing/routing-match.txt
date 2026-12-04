@@ -1,0 +1,2 @@
+Matched one GET / on both interfaces: 10.10.10.10:41142 -> 10.10.20.10:80
+TCP seq=2247535031 ack=2179508185; identical HTTP bytes and IPv4 ID; TTL 64 -> 63

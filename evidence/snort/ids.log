@@ -1,0 +1,250 @@
+--------------------------------------------------
+o")~   Snort++ 3.9.2.0
+--------------------------------------------------
+Loading /etc/snort/snort.lua:
+Loading snort_defaults.lua:
+Finished snort_defaults.lua:
+	trace
+	ips
+	references
+	file_policy
+	file_id
+	http_inspect
+	ftp_server
+	smtp
+	dce_http_server
+	modbus
+	mms
+	sip
+	rpc_decode
+	netflow
+	imap
+	active
+	alerts
+	daq
+	decode
+	host_cache
+	host_tracker
+	hosts
+	network
+	packets
+	process
+	search_engine
+	stream
+	stream_ip
+	stream_icmp
+	stream_tcp
+	stream_udp
+	stream_user
+	stream_file
+	arp_spoof
+	back_orifice
+	dns
+	output
+	normalizer
+	pop
+	ssh
+	ssl
+	telnet
+	cip
+	dnp3
+	iec104
+	s7commplus
+	dce_smb
+	dce_tcp
+	dce_udp
+	dce_http_proxy
+	gtp_inspect
+	port_scan
+	ftp_client
+	ftp_data
+	http2_inspect
+	js_norm
+	appid
+	wizard
+	binder
+	classifications
+	so_proxy
+Finished /etc/snort/snort.lua:
+Loading file_id.rules_file:
+Loading file_magic.rules:
+Finished file_magic.rules:
+Finished file_id.rules_file:
+Loading rule args:
+Loading /evidence/ids.rules:
+Finished /evidence/ids.rules:
+Finished rule args:
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               0     220       0     220    /etc/snort/snort.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 220
+               text rules: 220
+            option chains: 220
+            chain headers: 2
+--------------------------------------------------
+service rule counts          to-srv  to-cli
+                  file_id:      219     219
+                     http:        1       0
+                    http2:        1       0
+                    http3:        1       0
+                    total:      222     219
+--------------------------------------------------
+fast pattern groups
+                to_server: 4
+                to_client: 1
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 5
+                 patterns: 441
+            pattern chars: 2635
+               num states: 1865
+         num match states: 395
+             memory scale: KB
+             total memory: 75.5176
+           pattern memory: 19.7949
+        match list memory: 28.7891
+        transition memory: 26.3086
+appid: MaxRss diff: 2808
+appid: patterns loaded: 300
+--------------------------------------------------
+pcap DAQ configured to passive.
+Commencing packet processing
+++ [0] srv0
+** caught int signal
+== stopping
+12/04-15:30:19.466455 [**] [1:1000001:1] "Office lab exact admin path" [**] [Priority: 0] {TCP} 10.10.10.10:41160 -> 10.10.20.10:80
+-- [0] srv0
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                 received: 28
+                 analyzed: 27
+                    allow: 27
+                 rx_bytes: 2284
+--------------------------------------------------
+codec
+                    total: 27          	(100.000%)
+                      eth: 27          	(100.000%)
+                    icmp6: 3           	( 11.111%)
+                     ipv4: 24          	( 88.889%)
+                     ipv6: 3           	( 11.111%)
+                      tcp: 24          	( 88.889%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+ac_bnfa
+                 searches: 4
+                  matches: 2
+                    bytes: 70
+--------------------------------------------------
+ac_full
+                 searches: 12
+                  matches: 12
+                    bytes: 346
+--------------------------------------------------
+appid
+                  packets: 27
+        processed_packets: 27
+           total_sessions: 4
+       service_cache_adds: 1
+             bytes_in_use: 168
+             items_in_use: 1
+--------------------------------------------------
+binder
+                new_flows: 4
+          service_changes: 2
+                 inspects: 4
+--------------------------------------------------
+detection
+                 analyzed: 27
+             pdu_searches: 2
+            file_searches: 2
+                   alerts: 1
+             total_alerts: 1
+                   logged: 1
+                buf_dumps: 1
+--------------------------------------------------
+file_id
+              total_files: 2
+          total_file_data: 39
+     max_concurrent_files: 1
+--------------------------------------------------
+http_inspect
+                    flows: 2
+                    scans: 10
+              reassembles: 10
+              inspections: 10
+                 requests: 2
+                responses: 2
+             get_requests: 2
+  max_concurrent_sessions: 1
+              total_bytes: 434
+--------------------------------------------------
+ips_actions
+                    alert: 1
+--------------------------------------------------
+port_scan
+                  packets: 27
+                 trackers: 5
+--------------------------------------------------
+search_engine
+               max_queued: 1
+            total_flushed: 2
+            total_inserts: 2
+             total_unique: 2
+     non_qualified_events: 1
+         qualified_events: 1
+--------------------------------------------------
+stream
+                    flows: 4
+--------------------------------------------------
+stream_icmp
+                 sessions: 2
+                      max: 2
+                  created: 2
+                 released: 2
+--------------------------------------------------
+stream_tcp
+                 sessions: 2
+                      max: 2
+                  created: 2
+                 released: 2
+             instantiated: 2
+                   setups: 2
+                 restarts: 2
+             syn_trackers: 2
+              segs_queued: 6
+            segs_released: 6
+                segs_used: 6
+          rebuilt_packets: 10
+            rebuilt_bytes: 458
+                     syns: 2
+                 syn_acks: 2
+                     fins: 4
+                 max_segs: 1
+                max_bytes: 112
+--------------------------------------------------
+wizard
+                tcp_scans: 2
+                 tcp_hits: 2
+--------------------------------------------------
+Appid Statistics
+--------------------------------------------------
+detected apps and services
+              Application: Services   Clients    Users      Payloads   Misc       Referred  
+                  unknown: 3          2          0          2          0          0         
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+process
+                  signals: 1
+--------------------------------------------------
+timing
+                  runtime: 00:00:09
+                  seconds: 9.097068
+                 pkts/sec: 3
+o")~   Snort exiting

@@ -1,0 +1,3 @@
+curl: (7) Failed to connect to intranet.office.test port 80 after 5 ms: Couldn't connect to server
+HTTP 000
+curl exit=7

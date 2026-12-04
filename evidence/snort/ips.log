@@ -1,0 +1,256 @@
+--------------------------------------------------
+o")~   Snort++ 3.9.2.0
+--------------------------------------------------
+Loading /etc/snort/snort.lua:
+Loading snort_defaults.lua:
+Finished snort_defaults.lua:
+	ips
+	file_id
+	references
+	binder
+	wizard
+	appid
+	js_norm
+	file_policy
+	http2_inspect
+	http_inspect
+	ftp_data
+	ftp_client
+	ftp_server
+	smtp
+	port_scan
+	gtp_inspect
+	dce_http_server
+	dce_http_proxy
+	dce_udp
+	dce_tcp
+	dce_smb
+	s7commplus
+	modbus
+	mms
+	iec104
+	dnp3
+	cip
+	telnet
+	ssl
+	ssh
+	sip
+	rpc_decode
+	pop
+	normalizer
+	netflow
+	imap
+	dns
+	back_orifice
+	arp_spoof
+	stream_file
+	stream_user
+	stream_udp
+	stream_tcp
+	stream_icmp
+	active
+	alerts
+	daq
+	decode
+	host_cache
+	host_tracker
+	hosts
+	network
+	packets
+	process
+	search_engine
+	so_proxy
+	trace
+	stream_ip
+	stream
+	classifications
+	output
+Finished /etc/snort/snort.lua:
+Loading file_id.rules_file:
+Loading file_magic.rules:
+Finished file_magic.rules:
+Finished file_id.rules_file:
+Loading rule args:
+Loading /evidence/ips.rules:
+Finished /evidence/ips.rules:
+Finished rule args:
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               0     220       0     220    /etc/snort/snort.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 220
+               text rules: 220
+            option chains: 220
+            chain headers: 2
+--------------------------------------------------
+service rule counts          to-srv  to-cli
+                  file_id:      219     219
+                     http:        1       0
+                    http2:        1       0
+                    http3:        1       0
+                    total:      222     219
+--------------------------------------------------
+fast pattern groups
+                to_server: 4
+                to_client: 1
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 5
+                 patterns: 441
+            pattern chars: 2635
+               num states: 1865
+         num match states: 395
+             memory scale: KB
+             total memory: 75.5176
+           pattern memory: 19.7949
+        match list memory: 28.7891
+        transition memory: 26.3086
+appid: MaxRss diff: 2936
+appid: patterns loaded: 300
+--------------------------------------------------
+afpacket DAQ configured to inline.
+Commencing packet processing
+++ [0] to-router:to-web
+12/04-15:30:29.903581 [block] [**] [1:1000002:1] "Office lab exact admin path" [**] [Priority: 0] {TCP} 10.10.10.10:47001 -> 10.10.20.10:80
+** caught int signal
+== stopping
+-- [0] to-router:to-web
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                 received: 37
+                 analyzed: 37
+                    allow: 29
+                blacklist: 8
+                     idle: 5
+                 rx_bytes: 3423
+--------------------------------------------------
+codec
+                    total: 37          	(100.000%)
+                      arp: 4           	( 10.811%)
+                      eth: 37          	(100.000%)
+                    icmp6: 12          	( 32.432%)
+                     ipv4: 21          	( 56.757%)
+                     ipv6: 12          	( 32.432%)
+            ipv6_hop_opts: 6           	( 16.216%)
+                      tcp: 21          	( 56.757%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+ac_bnfa
+                 searches: 3
+                  matches: 2
+                    bytes: 49
+--------------------------------------------------
+ac_full
+                 searches: 10
+                  matches: 2
+                    bytes: 151
+--------------------------------------------------
+appid
+                  packets: 25
+        processed_packets: 25
+           total_sessions: 8
+--------------------------------------------------
+arp_spoof
+                  packets: 4
+--------------------------------------------------
+binder
+              raw_packets: 4
+                new_flows: 8
+          service_changes: 2
+                 inspects: 12
+--------------------------------------------------
+detection
+                 analyzed: 37
+             pdu_searches: 2
+            file_searches: 1
+                   alerts: 1
+             total_alerts: 1
+                   logged: 1
+                buf_dumps: 1
+--------------------------------------------------
+file_id
+              total_files: 1
+          total_file_data: 18
+     max_concurrent_files: 1
+--------------------------------------------------
+http_inspect
+                    flows: 2
+                    scans: 7
+              reassembles: 7
+              inspections: 7
+                 requests: 2
+                responses: 1
+             get_requests: 2
+  max_concurrent_sessions: 1
+              total_bytes: 307
+--------------------------------------------------
+ips_actions
+                    block: 1
+--------------------------------------------------
+port_scan
+                  packets: 33
+                 trackers: 7
+--------------------------------------------------
+search_engine
+               max_queued: 1
+            total_flushed: 2
+            total_inserts: 2
+             total_unique: 2
+     non_qualified_events: 1
+         qualified_events: 1
+--------------------------------------------------
+stream
+                    flows: 8
+--------------------------------------------------
+stream_icmp
+                 sessions: 6
+                      max: 6
+                  created: 6
+                 released: 6
+--------------------------------------------------
+stream_tcp
+                 sessions: 2
+                      max: 2
+                  created: 2
+                 released: 2
+            stale_packets: 1
+             instantiated: 2
+                   setups: 2
+                 restarts: 2
+             syn_trackers: 2
+              segs_queued: 4
+            segs_released: 4
+                segs_used: 3
+          rebuilt_packets: 7
+            rebuilt_bytes: 325
+                     syns: 2
+                 syn_acks: 2
+                     fins: 2
+                 max_segs: 1
+                max_bytes: 112
+--------------------------------------------------
+wizard
+                tcp_scans: 2
+                 tcp_hits: 2
+--------------------------------------------------
+Appid Statistics
+--------------------------------------------------
+detected apps and services
+              Application: Services   Clients    Users      Payloads   Misc       Referred  
+                  unknown: 8          2          0          2          0          0         
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+process
+                  signals: 1
+--------------------------------------------------
+timing
+                  runtime: 00:00:10
+                  seconds: 10.740606
+                 pkts/sec: 3
+o")~   Snort exiting

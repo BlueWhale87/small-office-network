@@ -1,0 +1,16 @@
+[office-employee]
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if2         UP             10.10.10.10/24 fe80::d0a7:2dff:fe23:4a58/64 
+default via 10.10.10.1 dev eth0 
+10.10.10.0/24 dev eth0 proto kernel scope link src 10.10.10.10 
+[office-router]
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+emp0@if2         UP             10.10.10.1/24 fe80::5c1a:5fff:fee2:ebb/64 
+srv0@if2         UP             10.10.20.1/24 fe80::ac31:69ff:fe5d:d889/64 
+10.10.10.0/24 dev emp0 proto kernel scope link src 10.10.10.1 
+10.10.20.0/24 dev srv0 proto kernel scope link src 10.10.20.1 
+[office-server]
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if3         UP             10.10.20.10/24 fe80::188a:23ff:fedd:76a2/64 
+default via 10.10.20.1 dev eth0 
+10.10.20.0/24 dev eth0 proto kernel scope link src 10.10.20.10 
